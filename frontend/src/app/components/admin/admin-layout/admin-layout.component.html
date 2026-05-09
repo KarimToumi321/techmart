@@ -1,0 +1,38 @@
+<div class="flex h-screen bg-gray-50 font-sans">
+  <!-- Sidebar -->
+  <div class="w-64 bg-amazon-dark text-white flex flex-col shadow-lg z-20">
+    <div class="p-6 bg-gray-900 border-b border-gray-800 flex items-center justify-between">
+      <span class="text-xl font-bold text-amazon-accent">Admin Portal</span>
+    </div>
+    
+    <nav class="flex-grow p-4 space-y-1 overflow-y-auto">
+      <a routerLink="/admin/dashboard" routerLinkActive="bg-gray-800 text-amazon-accent border-l-4 border-amazon-accent" class="block px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-r transition-all">Dashboard</a>
+      <a routerLink="/admin/orders" routerLinkActive="bg-gray-800 text-amazon-accent border-l-4 border-amazon-accent" class="block px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-r transition-all">Orders</a>
+      <a routerLink="/admin/products" routerLinkActive="bg-gray-800 text-amazon-accent border-l-4 border-amazon-accent" class="block px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-r transition-all">Products</a>
+      <a routerLink="/admin/categories" routerLinkActive="bg-gray-800 text-amazon-accent border-l-4 border-amazon-accent" class="block px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-r transition-all">Categories</a>
+      <a routerLink="/admin/users" routerLinkActive="bg-gray-800 text-amazon-accent border-l-4 border-amazon-accent" class="block px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-r transition-all">Customers</a>
+    </nav>
+    
+    <div class="p-4 border-t border-gray-800">
+      <a routerLink="/dashboard" class="block px-4 py-2 text-sm text-center text-gray-400 hover:text-white bg-gray-800 hover:bg-gray-700 rounded transition-colors mb-2">Return to Store</a>
+      <button (click)="logout()" class="w-full px-4 py-2 text-sm text-center text-red-400 hover:text-red-300 hover:bg-gray-800 rounded transition-colors">Log Out</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-grow flex flex-col h-screen overflow-hidden">
+    <header class="h-16 bg-white shadow-sm flex items-center justify-between px-8 border-b border-gray-200 z-10">
+      <h2 class="text-xl font-semibold text-gray-800">Control Panel</h2>
+      <div class="flex items-center space-x-4">
+        <span class="text-sm text-gray-600">Administrator</span>
+        <div class="h-8 w-8 bg-amazon-accent text-amazon-dark rounded-full flex items-center justify-center font-bold shadow">
+          A
+        </div>
+      </div>
+    </header>
+    
+    <main class="flex-grow overflow-x-hidden overflow-y-auto bg-gray-50 pb-12">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

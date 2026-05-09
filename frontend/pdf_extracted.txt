@@ -1,0 +1,42 @@
+ÉNONCÉ DU PROJET D’EXAMEN 
+Développement d’une application Front-End avec Angular 
+ 
+ 
+1. Contexte general  
+ 
+Ce projet s’inscrit dans le cadre du développement d’une application web moderne. L’application 
+sera basée sur une API REST , exploitant un back end développé avec un .net/ springboot/ laravel 
+… 
+ 
+Le front-end Angular aura pour rôle principal :  
+ 
+ l’affichage et la gestion des données, 
+ la visualisation des données à travers des tableaux de bord interactifs,  
+ l’interaction sécurisée avec les services exposés par l’API back-end.  
+ 
+2. Objectifs pédagogiques  
+ 
+À l’issue de ce projet, l’étudiant devra être capable de :  
+ 
+ Concevoir une architecture Angular modulaire, basée sur les bonnes pratiques (modules, 
+composants, services)  
+ Mettre en œuvre la communication Front-End / Back-End via la consommation d’API REST.  
+ Implémenter une gestion des utilisateurs et des rôles (user, admin), avec contrôle des accès aux 
+fonctionnalités  
+ Manipuler et afficher des données   
+ Exploiter et visualiser des données à l’aide de dashboards  
+ Mettre en place un déploiement fonctionnel de l’application Front-End Angular 
+ 
+3. Directives et contraintes techniques  
+ 
+ Au démarrage du projet, vous pouvez : utiliser un template Angular téléch argeable, ou réutiliser 
+le template fourni lors des séances de cours  
+ 
+ L’application doit intégrer au moins un module CRUD complet (Create, Read, Update, Delete) 
+sur une table de la base de données  
+ 
+ Une relation entre deux tables de la base de données  doit être implémentée et visualisée dans 
+l’application (relation entre deux modèles dans le code Angular)  
+ 
+ L’utilisation de formulaires Angular est obligatoire dans au moins un des CRUD, avec ou sans 
+fenêtre modale (modal) 

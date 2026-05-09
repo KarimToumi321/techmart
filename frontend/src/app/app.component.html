@@ -1,0 +1,138 @@
+<!-- Base Layout -->
+<ng-container *ngIf="!router.url.includes('/admin'); else adminLayout">
+  <div class="min-h-screen flex flex-col font-sans">
+    
+    <!-- Header / Navigation -->
+    <header class="bg-amazon-dark text-white">
+      <!-- Top Bar -->
+      <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+        <!-- Logo -->
+        <a routerLink="/" class="text-2xl font-bold tracking-wider text-amazon-accent flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+          </svg>
+          TECH<span class="text-white">MART</span>
+        </a>
+
+        <!-- Search Bar -->
+        <div class="flex-1 flex max-w-3xl mx-8">
+          <div class="flex w-full rounded-md mt-1 shadow-sm">
+            <select class="rounded-l-md border-r-0 border-gray-300 bg-gray-100 text-gray-700 py-2 pl-3 pr-8 text-sm focus:ring-amazon-accent focus:border-amazon-accent">
+              <option>All IT</option>
+              <option>Laptops</option>
+              <option>Components</option>
+            </select>
+            <input type="text" placeholder="Search specs, models, or brands..." class="flex-1 block w-full px-4 py-2 border-none text-gray-900 placeholder-gray-500 focus:ring-0 focus:outline-none sm:text-sm" />
+            <button class="bg-amazon-accent hover:bg-amazon-hover text-amazon-dark px-6 py-2 rounded-r-md font-semibold transition-colors duration-150">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- User Actions -->
+        <div class="flex items-center space-x-6">
+          
+          <!-- Admin Portal Link -->
+          <a *ngIf="isAdmin" routerLink="/admin/dashboard" class="flex flex-col hover:border-white border border-transparent p-1 rounded cursor-pointer text-amazon-accent">
+            <span class="text-xs">Control Panel</span>
+            <span class="text-sm font-bold">Admin Portal</span>
+          </a>
+
+          <!-- Account -->
+          <a routerLink="/login" class="flex flex-col hover:border-white border border-transparent p-1 rounded cursor-pointer">
+            <span class="text-xs text-gray-300">Hello, Sign in</span>
+            <span class="text-sm font-bold">Account & Lists</span>
+          </a>
+          
+          <!-- Returns & Orders -->
+          <a class="flex flex-col hover:border-white border border-transparent p-1 rounded cursor-pointer">
+            <span class="text-xs text-gray-300">Returns</span>
+            <span class="text-sm font-bold">& Orders</span>
+          </a>
+
+          <!-- Cart -->
+          <a class="flex items-end hover:border-white border border-transparent p-1 rounded cursor-pointer">
+            <div class="relative">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white relative z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              <span class="absolute -top-1 -right-2 text-amazon-accent font-bold text-lg bg-amazon-dark rounded-full px-1 z-20">0</span>
+            </div>
+            <span class="text-sm font-bold ml-1 mb-1">Cart</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mega Menu Bar -->
+      <nav class="bg-amazon-light py-2">
+        <div class="container mx-auto px-4 flex items-center space-x-4 text-sm font-medium">
+          <a href="#" class="hover:border-white border border-transparent flex items-center px-2 py-1 rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            All
+          </a>
+          <a href="#" class="hover:border-white border border-transparent px-2 py-1 rounded">Today's Deals</a>
+          <a href="#" class="hover:border-white border border-transparent px-2 py-1 rounded">Best Laptops 2026</a>
+          <a href="#" class="hover:border-white border border-transparent px-2 py-1 rounded">PC Components</a>
+          <a href="#" class="hover:border-white border border-transparent px-2 py-1 rounded">Servers & Networking</a>
+          <a href="#" class="hover:border-white border border-transparent px-2 py-1 rounded">Customer Service</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 container mx-auto px-4 py-8">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-amazon-light text-white mt-auto">
+      <div class="bg-[#37475A] hover:bg-[#485769] text-center py-4 cursor-pointer transition-colors duration-150">
+        <span class="text-sm">Back to top</span>
+      </div>
+      <div class="container mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+        <div>
+          <h3 class="font-bold mb-4 text-lg">Get to Know Us</h3>
+          <ul class="space-y-2 text-gray-300">
+            <li><a href="#" class="hover:underline">Careers</a></li>
+            <li><a href="#" class="hover:underline">Blog</a></li>
+            <li><a href="#" class="hover:underline">About TechMart</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4 text-lg">Make Money with Us</h3>
+          <ul class="space-y-2 text-gray-300">
+            <li><a href="#" class="hover:underline">Sell IT products</a></li>
+            <li><a href="#" class="hover:underline">Become an Affiliate</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4 text-lg">TechMart Payment</h3>
+          <ul class="space-y-2 text-gray-300">
+            <li><a href="#" class="hover:underline">Business Card</a></li>
+            <li><a href="#" class="hover:underline">Shop with Points</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4 text-lg">Let Us Help You</h3>
+          <ul class="space-y-2 text-gray-300">
+            <li><a href="#" class="hover:underline">Your Account</a></li>
+            <li><a href="#" class="hover:underline">Your Orders</a></li>
+            <li><a href="#" class="hover:underline">Help</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-amazon-dark py-6 text-center text-xs text-gray-400">
+        <p>&copy; 2026 TechMart, an IT E-Commerce Platform</p>
+      </div>
+    </footer>
+  </div>
+</ng-container>
+
+<ng-template #adminLayout>
+  <!-- When inside /admin, layout is completely handled by AdminLayoutComponent -->
+  <router-outlet></router-outlet>
+</ng-template>

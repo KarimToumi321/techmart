@@ -1,0 +1,57 @@
+<div class="p-4 md:p-8 bg-gray-50 min-h-screen">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-gray-800">Manage Orders</h2>
+    <button (click)="loadOrders()" class="text-sm bg-white border border-gray-300 text-gray-700 px-3 py-1.5 rounded hover:bg-gray-50 transition-colors shadow-sm flex items-center">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+      </svg>
+      Refresh
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="flex justify-center py-10">
+    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-amazon-accent"></div>
+  </div>
+
+  <div *ngIf="!loading" class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-x-auto">
+    <table class="w-full text-left border-collapse whitespace-nowrap">
+      <thead>
+        <tr class="bg-gray-100 border-b border-gray-200 text-gray-600 text-xs text-left uppercase tracking-wider">
+          <th class="p-4 font-semibold">Order ID</th>
+          <th class="p-4 font-semibold">Date</th>
+          <th class="p-4 font-semibold">Customer</th>
+          <th class="p-4 font-semibold">Total</th>
+          <th class="p-4 font-semibold">Payment Status</th>
+          <th class="p-4 font-semibold">Order Status</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200 text-sm text-gray-700">
+        <tr *ngFor="let o of orders" class="hover:bg-gray-50 transition-colors">
+          <td class="p-4 font-medium text-gray-900">#{{ o.id }}</td>
+          <td class="p-4">{{ o.created_at | date:'mediumDate' }}</td>
+          <td class="p-4">{{ o.user?.name || 'Unknown' }}</td>
+          <td class="p-4 font-medium text-gray-900">${{ o.total | number:'1.2-2' }}</td>
+          <td class="p-4">
+            <select (change)="updatePayment(o, $event)" [value]="o.payment_status" class="border border-gray-300 rounded px-2 py-1 text-xs focus:outline-none focus:border-amazon-accent bg-white" [ngClass]="{'text-green-700 bg-green-50': o.payment_status === 'paid', 'text-yellow-700 bg-yellow-50': o.payment_status === 'unpaid'}">
+              <option value="unpaid">Unpaid</option>
+              <option value="paid">Paid</option>
+              <option value="refunded">Refunded</option>
+            </select>
+          </td>
+          <td class="p-4">
+            <select (change)="updateStatus(o, $event)" [value]="o.status" class="border border-gray-300 rounded px-2 py-1 text-xs focus:outline-none focus:border-amazon-accent bg-white" [ngClass]="{'text-blue-700 bg-blue-50': o.status === 'processing', 'text-green-700 bg-green-50': o.status === 'delivered', 'text-gray-700 bg-gray-50': o.status === 'pending'}">
+              <option value="pending">Pending</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </td>
+        </tr>
+        <tr *ngIf="orders.length === 0">
+          <td colspan="6" class="p-8 text-center text-gray-500">No orders found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
