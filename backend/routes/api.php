@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\DashboardController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -36,6 +37,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/products/{id}', [ProductController::class, 'destroy']);
         
         Route::get('/admin/orders', [OrderController::class, 'adminIndex']);
+        Route::get('/admin/dashboard', [DashboardController::class, 'stats']);
         Route::put('/orders/{id}/status', [OrderController::class, 'updateStatus']);
         Route::put('/orders/{id}/payment', [OrderController::class, 'updatePaymentStatus']);
         
