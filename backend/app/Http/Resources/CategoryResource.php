@@ -10,7 +10,7 @@ class CategoryResource extends JsonResource {
             'name' => $this->name,
             'slug' => $this->slug,
             'description' => $this->description,
-            'image_url' => $this->image_url,
+            'image_url' => $this->image_url ? asset($this->image_url) : null,
             'is_active' => (bool) $this->is_active,
             'products' => ProductResource::collection($this->whenLoaded('products')),
             'created_at' => $this->created_at,

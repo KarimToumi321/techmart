@@ -14,7 +14,7 @@ class ProductRequest extends FormRequest {
             'sale_price' => 'nullable|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'sku' => 'required|string|unique:products,sku,' . $this->route('product'),
-            'image_url' => 'nullable|string|url',
+            'image' => 'nullable|file|image|max:2048',
             'is_active' => 'boolean',
             'is_featured' => 'boolean'
         ];

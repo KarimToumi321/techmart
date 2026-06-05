@@ -26,6 +26,18 @@ export class AuthService {
     );
   }
 
+  register(userData: any) {
+    return this.http.post<any>(`${this.apiUrl}/register`, userData).pipe(
+      tap(res => {
+        if (res.success) {
+          localStorage.setItem('token', res.data.access_token);
+          localStorage.setItem('user', JSON.stringify(res.data.user));
+          this.currentUserSubject.next(res.data.user);
+        }
+      })
+    );
+  }
+
   logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('user');

@@ -16,7 +16,7 @@ class ProductResource extends JsonResource {
             'sale_price' => $this->sale_price,
             'stock' => $this->stock,
             'sku' => $this->sku,
-            'image_url' => $this->image_url,
+            'image_url' => $this->image_url ? asset($this->image_url) : null,
             'is_active' => (bool)$this->is_active,
             'is_featured' => (bool)$this->is_featured,
             'created_at' => $this->created_at,

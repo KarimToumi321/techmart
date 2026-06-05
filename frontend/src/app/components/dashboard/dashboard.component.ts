@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
+import { CartService } from '../../services/cart.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-dashboard',
@@ -20,9 +22,12 @@ import { Router } from '@angular/router';
     </div>
 
     <!-- Category Grid (Amazon inspired info-dense cards) -->
-    <h2 class="text-2xl font-bold mb-4 text-gray-800">Shop by Category</h2>
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-bold text-gray-800">Shop by Category</h2>
+      <button *ngIf="selectedCategoryId" (click)="clearFilter()" class="text-sm text-blue-600 hover:underline">Clear Filter</button>
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-      <div *ngFor="let cat of categories.slice(0, 4)" class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer flex flex-col items-center justify-center h-48">
+      <div *ngFor="let cat of categories.slice(0, 4)" (click)="filterByCategory(cat.id)" [ngClass]="{'border-amazon-accent ring-2 ring-amazon-accent': selectedCategoryId === cat.id}" class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer flex flex-col items-center justify-center h-48">
         <h3 class="font-bold text-xl text-tech-blue mb-2">{{ cat.name }}</h3>
         <p class="text-sm text-gray-500 text-center line-clamp-2">{{ cat.description }}</p>
         <a class="mt-auto text-sm font-semibold text-amazon-accent hover:underline">See more</a>
@@ -67,7 +72,7 @@ import { Router } from '@angular/router';
 </span>
         
         <!-- Action Button -->
-        <button (click)="$event.stopPropagation()" class="mt-auto w-full bg-amazon-accent hover:bg-amazon-hover text-amazon-dark font-semibold py-1.5 text-sm rounded-full shadow-sm transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 relative z-10">
+        <button (click)="addToCart($event, p)" class="mt-auto w-full bg-amazon-accent hover:bg-amazon-hover text-amazon-dark font-semibold py-1.5 text-sm rounded-full shadow-sm transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 relative z-10">
           Add to Cart
         </button>
       </div>
@@ -76,13 +81,47 @@ import { Router } from '@angular/router';
 })
 export class DashboardComponent implements OnInit {
   products: any[] = []; categories: any[] = [];
+  selectedCategoryId: number | null = null;
+  searchQuery: string = '';
   get isAdmin() { return this.auth.isAdmin(); }
   
-  constructor(private api: ApiService, private auth: AuthService, private router: Router) {}
+  constructor(private api: ApiService, private auth: AuthService, private router: Router, private route: ActivatedRoute, private cartService: CartService) {}
 
   ngOnInit() {
-    this.api.get('products').subscribe(res => this.products = res.data.data || res.data);
+    this.route.queryParams.subscribe(params => {
+      this.searchQuery = params['search'] || '';
+      this.loadProducts();
+    });
     this.api.get('categories').subscribe(res => this.categories = res.data.data || res.data);
+  }
+
+  loadProducts() {
+    let endpoint = 'products';
+    if (this.selectedCategoryId) {
+      endpoint = `products?category_id=${this.selectedCategoryId}`;
+      if (this.searchQuery) {
+        endpoint += `&search=${this.searchQuery}`;
+      }
+    } else if (this.searchQuery) {
+      endpoint = `products?search=${this.searchQuery}`;
+    }
+    this.api.get(endpoint).subscribe(res => this.products = res.data.data || res.data);
+  }
+
+  filterByCategory(categoryId: number) {
+    this.selectedCategoryId = categoryId;
+    this.loadProducts();
+  }
+
+  clearFilter() {
+    this.selectedCategoryId = null;
+    this.loadProducts();
+  }
+
+  addToCart(event: Event, product: any) {
+    event.stopPropagation();
+    this.cartService.addToCart(product);
+    Swal.fire('Added!', `${product.name} added to cart!`, 'success');
   }
 
   logout() {

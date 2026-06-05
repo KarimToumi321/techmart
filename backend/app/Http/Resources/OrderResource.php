@@ -17,6 +17,7 @@ class OrderResource extends JsonResource {
             'total' => $this->total,
             'shipping_address' => $this->shipping_address,
             'notes' => $this->notes,
+            'user' => new UserResource($this->whenLoaded('user')),
             'items' => OrderItemResource::collection($this->whenLoaded('orderItems')),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

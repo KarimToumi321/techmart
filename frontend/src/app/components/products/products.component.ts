@@ -20,9 +20,17 @@ import { ApiService } from '../../services/api.service';
              <label class="block text-xs font-medium text-gray-500 mb-1">SKU</label>
              <input class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-amazon-accent" [(ngModel)]="current.sku" name="sku" placeholder="SKU" required>
           </div>
+          <div class="col-span-1 lg:col-span-3">
+             <label class="block text-xs font-medium text-gray-500 mb-1">Description</label>
+             <textarea class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-amazon-accent" [(ngModel)]="current.description" name="description" placeholder="Description" rows="3"></textarea>
+          </div>
           <div>
             <label class="block text-xs font-medium text-gray-500 mb-1">Price</label>
             <input class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-amazon-accent" type="number" step="0.01" [(ngModel)]="current.price" name="price" placeholder="Price" required>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Sale Price</label>
+            <input class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-amazon-accent" type="number" step="0.01" [(ngModel)]="current.sale_price" name="sale_price" placeholder="Sale Price">
           </div>
           <div>
             <label class="block text-xs font-medium text-gray-500 mb-1">Stock</label>
@@ -34,6 +42,20 @@ import { ApiService } from '../../services/api.service';
               <option value="" disabled selected>Select Category</option>
               <option *ngFor="let c of categories" [value]="c.id">{{ c.name }}</option>
             </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Product Image</label>
+            <input type="file" (change)="onFileSelected($event)" accept="image/*" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none bg-white">
+          </div>
+          <div class="flex items-center space-x-4 mt-6">
+            <label class="flex items-center">
+              <input type="checkbox" [(ngModel)]="current.is_active" name="is_active" class="mr-2 rounded text-amazon-accent focus:ring-amazon-accent">
+              <span class="text-sm text-gray-700">Active</span>
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" [(ngModel)]="current.is_featured" name="is_featured" class="mr-2 rounded text-amazon-accent focus:ring-amazon-accent">
+              <span class="text-sm text-gray-700">Featured</span>
+            </label>
           </div>
           <div class="col-span-1 md:col-span-2 lg:col-span-3 mt-2 flex gap-3">
             <button type="submit" class="bg-amazon-accent hover:bg-amazon-hover text-amazon-dark font-medium py-2 px-6 rounded shadow-sm transition-colors">{{ isEdit ? 'Update' : 'Create Product' }}</button>
@@ -84,7 +106,8 @@ import { ApiService } from '../../services/api.service';
 })
 export class ProductsComponent implements OnInit {
   products: any[] = []; categories: any[] = [];
-  current: any = {}; isEdit = false;
+  current: any = { is_active: true, is_featured: false }; isEdit = false;
+  selectedFile: File | null = null;
 
   constructor(private api: ApiService) {}
 
@@ -93,17 +116,44 @@ export class ProductsComponent implements OnInit {
     this.api.get('products').subscribe(res => this.products = res.data.data || res.data);
     this.api.get('categories').subscribe(res => this.categories = res.data.data || res.data);
   }
+
+  onFileSelected(event: any) {
+    if (event.target.files.length > 0) {
+      this.selectedFile = event.target.files[0];
+    }
+  }
   
   save() {
+    const formData = new FormData();
+    formData.append('name', this.current.name || '');
+    if (this.current.sku) formData.append('sku', this.current.sku);
+    if (this.current.description) formData.append('description', this.current.description);
+    formData.append('price', this.current.price || '0');
+    if (this.current.sale_price) formData.append('sale_price', this.current.sale_price);
+    formData.append('stock', this.current.stock || '0');
+    if (this.current.category_id) formData.append('category_id', this.current.category_id);
+    formData.append('is_active', this.current.is_active ? '1' : '0');
+    formData.append('is_featured', this.current.is_featured ? '1' : '0');
+
+    if (this.selectedFile) {
+      formData.append('image', this.selectedFile, this.selectedFile.name);
+    }
+
     if (this.isEdit) {
-      this.api.put(`products/${this.current.id}`, this.current).subscribe(() => { this.load(); this.reset(); });
+      formData.append('_method', 'PUT');
+      this.api.post(`products/${this.current.id}`, formData).subscribe(() => { this.load(); this.reset(); });
     } else {
-      this.current.is_active = true;
-      this.api.post('products', this.current).subscribe(() => { this.load(); this.reset(); });
+      this.api.post('products', formData).subscribe(() => { this.load(); this.reset(); });
     }
   }
 
-  edit(p: any) { this.current = { ...p }; this.isEdit = true; }
+  edit(p: any) { 
+    this.current = { ...p }; 
+    this.current.is_active = !!this.current.is_active;
+    this.current.is_featured = !!this.current.is_featured;
+    this.isEdit = true; 
+    this.selectedFile = null;
+  }
   delete(id: number) { this.api.delete(`products/${id}`).subscribe(() => this.load()); }
-  reset() { this.current = {}; this.isEdit = false; }
+  reset() { this.current = { is_active: true, is_featured: false }; this.isEdit = false; this.selectedFile = null; }
 }
